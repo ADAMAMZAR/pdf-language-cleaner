@@ -1,0 +1,62 @@
+/* =========================================================
+   Strike / Out — editor's-desk theme
+   Typewriter headings (Special Elite) + manuscript serif
+   (Newsreader), paper textures, red ink stamps.
+   ========================================================= */
+
+:root {
+  --paper: #efe7d6;
+  --paper-card: #f8f3e7;
+  --paper-edge: #d9cdb4;
+  --ink: #221d17;
+  --ink-soft: #5b5346;
+  --red: #ad2417;
+  --red-deep: #7c170d;
+  --red-wash: rgba(173, 36, 23, 0.1);
+  --line: #cdbfa3;
+  --shadow: rgba(34, 29, 23, 0.18);
+
+  --font-display: "Special Elite", "Courier New", monospace;
+  --font-body: "Newsreader", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(
+      transparent 0,
+      transparent 27px,
+      rgba(173, 36, 23, 0.06) 28px
+    ),
+    radial-gradient(circle at 18% 8%, rgba(255,255,255,0.5), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(0,0,0,0.04), transparent 40%);
+}
+
+/* Subtle paper grain via layered noise */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+#root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+}
